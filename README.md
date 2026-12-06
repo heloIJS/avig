@@ -35,12 +35,16 @@ AVIG is an open-source agent skill and zero-dependency Node CLI for `.agents`, C
 ## Quick start
 
 ```sh
-git clone https://github.com/heloIJS/avig.git
-cd avig
-sh install.sh --target agents
+npx skills add heloIJS/avig --skill avig
 ```
 
-Then ask your coding agent:
+Choose your coding agent when prompted. Or install directly for one agent:
+
+```sh
+npx skills add heloIJS/avig --skill avig --agent claude-code
+```
+
+Then prompt your agent:
 
 ```text
 Use the avig skill on ./clips/gameplay.mp4. Build the game in ./games/my-game.
@@ -78,7 +82,7 @@ Video evidence and locally available runtimes decide. User choice wins.
 ### Claude Code
 
 ```sh
-sh install.sh --target claude
+npx skills add heloIJS/avig --skill avig --agent claude-code
 ```
 
 Or add the marketplace in Claude Code:
@@ -91,31 +95,40 @@ Or add the marketplace in Claude Code:
 ### OpenAI Codex
 
 ```sh
-sh install.sh --target codex
+npx skills add heloIJS/avig --skill avig --agent codex
 ```
 
 ### Cursor
 
 ```sh
-sh install.sh --target cursor
+npx skills add heloIJS/avig --skill avig --agent cursor
 ```
 
-Installs `.cursor/skills/avig/` and the matching Cursor rule.
+### `.agents`-compatible runners
 
-### `.agents` runners
+Run the general command and select your agent interactively:
 
 ```sh
-sh install.sh --target agents
+npx skills add heloIJS/avig --skill avig
 ```
 
-Install everywhere with `sh install.sh --target all`. Existing files stay untouched unless `--force` is passed.
+The skills CLI installs into the detected agent's standard skill directory. Use `--global` to install for your user instead of the current project.
 
-### npm CLI
+### Install repository files manually
 
 ```sh
-npm install -g avig
-avig doctor
-avig validate
+git clone https://github.com/heloIJS/avig.git
+cd avig
+sh install.sh --target all
+```
+
+The installer preserves existing files unless `--force` is passed.
+
+### AVIG CLI from a local clone
+
+```sh
+node src/cli.mjs doctor
+node src/cli.mjs validate
 ```
 
 ## Optional frame extraction
