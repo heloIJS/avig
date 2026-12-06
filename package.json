@@ -1,6 +1,6 @@
 {
   "name": "avig",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Anything Video Into Game — video-adaptive game reverse-engineering skill and CLI for AI coding agents",
   "type": "module",
   "license": "MIT",
