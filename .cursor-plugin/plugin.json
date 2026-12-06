@@ -1,0 +1,21 @@
+{
+  "name": "avig",
+  "version": "1.0.0",
+  "description": "Reverse-engineer any reference video into a faithful, playable game using video-adaptive infrastructure.",
+  "author": {
+    "name": "AVIG Contributors"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/heloIJS/avig",
+  "keywords": [
+    "video-to-game",
+    "game-development",
+    "agent-skills"
+  ],
+  "skills": [
+    "./skills/avig/SKILL.md"
+  ],
+  "rules": [
+    "./.cursor-plugin/rules/avig.mdc"
+  ]
+}

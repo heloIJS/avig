@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install
+        run: npm install --ignore-scripts
+      - name: Manifest and blueprint validation
+        run: npm run validate
+      - name: Skill sync check
+        run: npm run sync:check
+      - name: Shell syntax check
+        run: sh -n install.sh && sh -n .husky/pre-commit && sh -n .husky/pre-push
+      - name: Unit tests
+        run: npm test
+      - name: Python syntax check
+        run: python3 -m py_compile scripts/extract_frames.py
+      - name: Lint
+        run: npm run lint
+      - name: Format check
+        run: npm run format:check
+      - name: Dead code check
+        run: npm run deadcode
+      - name: Duplication check
+        run: npm run duplication

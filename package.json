@@ -1,0 +1,42 @@
+{
+  "name": "avig",
+  "version": "1.0.0",
+  "description": "Anything Video Into Game — video-adaptive game reverse-engineering skill and CLI for AI coding agents",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "avig": "./src/cli.mjs"
+  },
+  "main": "./src/cli.mjs",
+  "files": [
+    "src",
+    "scripts",
+    "skills",
+    "docs",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "game-development",
+    "video-to-game",
+    "agent-skills",
+    "reverse-engineering",
+    "cli"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node scripts/validate-manifests.mjs",
+    "sync": "node scripts/sync-plugins.mjs",
+    "sync:check": "node scripts/sync-plugins.mjs --check",
+    "cli": "node src/cli.mjs",
+    "lint": "npx --yes oxlint@1.13.0 src scripts tests",
+    "format:check": "npx --yes oxfmt@0.13.0 --check src scripts tests package.json",
+    "deadcode": "npx --yes knip@5.61.0",
+    "duplication": "npx --yes jscpd@4.0.4",
+    "check:all": "npm run validate && npm run sync:check && npm run lint && npm run format:check && npm run deadcode && npm run duplication && npm test"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "src/cli.mjs",
+    "scripts/sync-plugins.mjs",
+    "scripts/validate-manifests.mjs",
+    "tests/*.test.mjs"
+  ],
+  "project": [
+    "src/**/*.mjs",
+    "scripts/**/*.mjs",
+    "tests/**/*.test.mjs"
+  ],
+  "ignore": ["dist/**", "node_modules/**"],
+  "ignoreDependencies": ["oxlint", "oxfmt", "knip", "jscpd"],
+  "ignoreBinaries": ["ffmpeg", "python3", "godot", "rustc", "Unity", "RobloxStudioBeta"]
+}

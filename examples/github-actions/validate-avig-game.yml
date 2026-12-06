@@ -1,0 +1,58 @@
+name: Validate AVIG Game
+
+# Copy this file to .github/workflows/validate-avig-game.yml in a generated game project.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  avig-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate blueprint sections
+        run: |
+          npx --yes avig@latest validate GAME_BLUEPRINT.md
+      - name: Syntax check game modules
+        run: |
+          find src -name '*.js' -type f -exec node --check {} \;
+      - name: Verify no missing local asset references
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const files = [];
+            const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
+              const full = path.join(dir, e.name);
+              if (e.isDirectory()) walk(full); else if (/\.(js|html|css|json)$/.test(e.name)) files.push(full);
+            });
+            walk("src");
+            let bad = 0;
+            for (const file of files) {
+              const text = fs.readFileSync(file, "utf8");
+              for (const match of text.matchAll(/["\x27](\.?\.?\/[^"\x27]+\.(png|jpg|glb|mp3|ogg|wav))["\x27]/g)) {
+                if (!fs.existsSync(path.resolve(path.dirname(file), match[1]))) {
+                  console.error(`Missing asset ${match[1]} referenced in ${file}`);
+                  bad += 1;
+                }
+              }
+            }
+            process.exit(bad === 0 ? 0 : 1);
+          '
+      - name: Smoke test local server
+        run: |
+          npx --yes serve . -l 4173 &
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            if curl -fsS http://localhost:4173 > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          echo "server did not respond" >&2
+          exit 1

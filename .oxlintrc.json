@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "env": {
+    "es2022": true,
+    "node": true
+  },
+  "plugins": ["unicorn", "typescript"],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "eqeqeq": "error",
+    "no-console": "off",
+    "no-unused-vars": "warn"
+  },
+  "ignorePatterns": ["dist/**", "node_modules/**", "coverage/**"]
+}

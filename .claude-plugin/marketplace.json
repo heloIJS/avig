@@ -1,0 +1,19 @@
+{
+  "name": "avig-marketplace",
+  "version": "1.0.0",
+  "description": "Marketplace entry for the AVIG video-to-game agent skill.",
+  "owner": {
+    "name": "AVIG Contributors"
+  },
+  "plugins": [
+    {
+      "name": "avig",
+      "version": "1.0.0",
+      "source": "./",
+      "description": "Anything Video Into Game: forensic video decomposition, blueprint-first engineering, adaptive stack selection, and an 8-point fidelity audit.",
+      "author": {
+        "name": "AVIG Contributors"
+      }
+    }
+  ]
+}

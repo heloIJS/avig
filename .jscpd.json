@@ -1,0 +1,14 @@
+{
+  "threshold": 25,
+  "minTokens": 80,
+  "ignore": [
+    "node_modules/**",
+    "dist/**",
+    ".git/**",
+    ".agents/skills/**",
+    "coverage/**",
+    ".avig/**"
+  ],
+  "reporters": ["console"],
+  "absolute": false
+}

@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+
+node scripts/sync-plugins.mjs
+node scripts/validate-manifests.mjs
+sh -n install.sh

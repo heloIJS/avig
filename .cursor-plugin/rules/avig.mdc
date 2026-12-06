@@ -1,0 +1,21 @@
+---
+description: Anything Video Into Game. Use when a user supplies a reference video, gameplay clip, screen capture, or motion concept and wants a faithful playable game built from it. Triggers include "video to game", "recreate game from video", "reverse engineer gameplay", "video ke game", and "bikin game dari video".
+version: 1.0.0
+triggers: video to game, recreate game from video, reverse engineer gameplay video, remake this gameplay, video ke game, bikin game dari video
+globs:
+alwaysApply: false
+---
+
+# AVIG rule for Cursor
+
+When a reference video is supplied:
+
+1. Inspect the video natively when possible. If exact timing is needed, run `python3 scripts/extract_frames.py --video <path> --out .avig/frames --interval 0.5 --sheet`. Degrade gracefully if FFmpeg is absent.
+2. Derive engineering facts with the seven-pass forensics protocol in `skills/avig/references/video-forensics-protocol.md`.
+3. Select infrastructure dynamically with `skills/avig/references/adaptive-infrastructure-matrix.md`. Never hardcode one engine.
+4. Write `GAME_BLUEPRINT.md` from `skills/avig/templates/GAME_BLUEPRINT.template.md` before any game code.
+5. Ask at most four multiple-choice questions with a Custom option, then implement with separated core loop, state machine, input, physics, entities, renderer, audio, and HUD.
+6. Use procedural graphics and synthesized SFX by default. Never reference missing asset files. Do not add AI-slop neon styling absent from the video.
+7. Run the 8-point audit in `skills/avig/references/fidelity-audit.md` and write `AUDIT.md` with executed-command evidence.
+
+Follow `skills/avig/SKILL.md` for the full workflow.
